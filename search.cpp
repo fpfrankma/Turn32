@@ -97,6 +97,10 @@ int main() {
             std::printf("\nCounts");
             for (Word word : current) std::printf(" %d", __builtin_popcountll(word));
             std::puts("");
+            if (std::fflush(stdout) || std::ferror(stdout)) {
+                std::perror("Cannot write the result");
+                return 1;
+            }
             return 0;
         }
     }

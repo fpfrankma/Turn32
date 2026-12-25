@@ -5,7 +5,7 @@
  *     gcc -O3 -std=c11 -Wall -Wextra turn32.c -o turn32
  *     ./turn32            # Test the four turns and every 1, 2 or 3 cell error
  *     ./turn32 --full     # Also test all distinct folded errors up to weight 7
- *     ./turn32 --pbm > marker.pbm   # Write the exact 16 x 16 binary image
+ *     ./turn32 --pbm > marker.pbm   # Write the exact 16 x 16 image as plain PBM
  *     ./turn32 --svg > marker.svg   # Draw it with a white margin for display
  *
  * Each row contains two bytes of code, MSB at the left of each byte, 1 = black.
@@ -70,6 +70,15 @@ static void print_svg(void) {
     puts("</svg>");
 }
 
+/* Output is buffered, so a full disk only shows up when it is flushed. */
+static int finish(void) {
+    if (fflush(stdout) || ferror(stdout)) {
+        perror("Cannot write the output");
+        return EXIT_FAILURE;
+    }
+    return 0;
+}
+
 static void rotate(unsigned char *p) {
     unsigned char out[32] = {0};
     for (int i = 0; i < 256; ++i) {
@@ -118,13 +127,13 @@ static uint64_t test_folded(uint64_t a, uint64_t b, uint64_t c, uint64_t d,
 int main(int argc, char **argv) {
     if (argc == 2 && !strcmp(argv[1], "--svg")) {
         print_svg();
-        return 0;
+        return finish();
     }
     if (argc == 2 && !strcmp(argv[1], "--pbm")) {
         puts("P1\n16 16");
         for (int i = 0; i < 256; ++i)
             printf("%u%c", cell(marker, i), i % 16 == 15 ? '\n' : ' ');
-        return 0;
+        return finish();
     }
     int full = argc == 2 && !strcmp(argv[1], "--full");
     if (argc != 1 && !full) {
@@ -167,5 +176,5 @@ int main(int argc, char **argv) {
     printf("Passed %" PRIu64 " input cases with 0 to 3 errors.\n", cells);
     if (full) printf("Passed %" PRIu64 " folded cases with 0 to 7 errors.\n", folded);
     puts("Confirmed a failing 8-cell pattern at 90 degrees.");
-    return 0;
+    return finish();
 }

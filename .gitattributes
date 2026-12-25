@@ -1,0 +1,2 @@
+# marker.svg is compared byte for byte with the program's output, so keep LF on every system
+* text=auto eol=lf

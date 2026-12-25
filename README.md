@@ -23,7 +23,7 @@ gcc -O3 -std=c11 -Wall -Wextra turn32.c -o turn32
 The default run tests all **11,185,668** combinations of rotation and zero to three wrong cells. It also checks inverted colors and reproduces an eight-cell failure. The full run adds **2,817,976,772** cases by testing every distinct error pattern of weight at most seven after XOR, for each rotation.
 
 ```sh
-./turn32 --pbm > marker.pbm       # Raw 16×16 bitmap
+./turn32 --pbm > marker.pbm       # 16×16 image as plain (ASCII) PBM
 ./turn32 --svg | cmp - marker.svg # Compare the function's image with this README
 objdump -d -Mintel --disassemble=turn32 turn32
 ```
