@@ -78,3 +78,7 @@ The reference run found the following bytes on trial 2047, with the most signifi
 Turn32 assumes a known marker already sampled on an aligned grid. A camera pipeline would still need to locate the square, correct perspective and classify the cells. Unrelated images can produce plausible answers, and a count of 64 returns 4. The result alone cannot establish that the marker is present.
 
 This experiment was developed with AI assistance for the design, search, implementation and verification.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
